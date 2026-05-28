@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Complaint Portal</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<style>
+
+body{
+    font-family: Arial;
+    background:#e8edf2;
+}
+
+.box{
+    width:500px;
+    background:white;
+    margin:auto;
+    margin-top:30px;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+h2{
+    text-align:center;
+    color:#333;
+}
+
+input,select,textarea,button{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    border:1px solid #ccc;
+    border-radius:5px;
+    box-sizing:border-box;
+}
+
+textarea{
+    height:90px;
+}
+
+button{
+    background:#007bff;
+    color:white;
+    border:none;
+    cursor:pointer;
+    font-size:15px;
+}
+
+button:hover{
+    background:#0056b3;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>Public Complaint Form</h2>
+
+<form id="form">
+
+<input type="text" id="name" placeholder="Enter Name" required>
+
+<input type="email" id="email" placeholder="Enter Email" required>
+
+<select id="state" onchange="changeDistrict()" required>
+
+<option value="">Select State</option>
+<option>Karnataka</option>
+<option>Kerala</option>
+<option>Tamil Nadu</option>
+<option>Goa</option>
+
+</select>
+
+<select id="district" required>
+<option value="">Select District</option>
+</select>
+
+<input type="text" id="taluk" placeholder="Enter Taluk" required>
+
+<select id="type" required>
+
+<option value="">Complaint Type</option>
+<option>Road Problem</option>
+<option>Water Problem</option>
+<option>Electricity Problem</option>
+<option>Garbage Problem</option>
+<option>Street Light Problem</option>
+
+</select>
+
+<textarea id="complaint" placeholder="Enter Complaint"></textarea>
+
+<button type="button" onclick="sendOtp()">Send OTP</button>
+
+<input type="text" id="otpBox" placeholder="Enter OTP">
+
+<button type="button" onclick="verifyOtp()">Verify OTP</button>
+
+</form>
+
+</div>
+
+<script>
+
+emailjs.init("DDv-rJE5fzsgcy2c9");
+
+let otp="";
+
+let data={
+
+Karnataka:["Dakshina Kannada","Udupi","Mysore"],
+Kerala:["Kannur","Kasaragod","Wayanad"],
+"Tamil Nadu":["Chennai","Madurai","Salem"],
+Goa:["North Goa","South Goa"]
+
+};
+
+function changeDistrict(){
+
+let state=document.getElementById("state").value;
+let district=document.getElementById("district");
+
+district.innerHTML="<option value=''>Select District</option>";
+
+for(let i=0;i<data[state].length;i++){
+
+district.innerHTML += "<option>"+data[state][i]+"</option>";
+
+}
+
+}
+
+function sendOtp(){
+
+otp=Math.floor(100000+Math.random()*900000);
+
+let email=document.getElementById("email").value;
+let name=document.getElementById("name").value;
+
+let params={
+
+to_name:name,
+to_email:email,
+otp:otp
+
+};
+
+emailjs.send(
+"service_ofaq7h9",
+"template_iupaasr",
+params
+)
+
+.then(function(){
+
+alert("OTP Sent To Email");
+
+})
+
+.catch(function(error){
+
+alert("Error Sending OTP");
+console.log(error);
+
+});
+
+}
+
+function verifyOtp(){
+
+let userOtp=document.getElementById("otpBox").value;
+
+if(userOtp==otp){
+
+let name=document.getElementById("name").value;
+let email=document.getElementById("email").value;
+let state=document.getElementById("state").value;
+let district=document.getElementById("district").value;
+let taluk=document.getElementById("taluk").value;
+let type=document.getElementById("type").value;
+let complaint=document.getElementById("complaint").value;
+
+window.location.href =
+"confirm.html?"+
+"name="+encodeURIComponent(name)+
+"&email="+encodeURIComponent(email)+
+"&state="+encodeURIComponent(state)+
+"&district="+encodeURIComponent(district)+
+"&taluk="+encodeURIComponent(taluk)+
+"&type="+encodeURIComponent(type)+
+"&complaint="+encodeURIComponent(complaint);
+
+}
+
+else{
+
+alert("Wrong OTP");
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

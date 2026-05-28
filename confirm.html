@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Confirm Complaint</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    background:#dfeaf4;
+    margin:0;
+    padding:0;
+}
+
+.box{
+    width:520px;
+    background:white;
+    margin:auto;
+    margin-top:35px;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 0 15px rgba(0,0,0,0.2);
+}
+
+h2{
+    text-align:center;
+    color:#1b7a1b;
+    margin-bottom:20px;
+}
+
+p{
+    padding:10px;
+    background:#f0f4f8;
+    border-left:4px solid #1b7a1b;
+    border-radius:5px;
+    color:#333;
+    margin-top:10px;
+}
+
+span{
+    color:#111;
+    font-weight:normal;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#1b7a1b;
+    color:white;
+    border:none;
+    border-radius:6px;
+    font-size:15px;
+    cursor:pointer;
+    margin-top:15px;
+}
+
+button:hover{
+    background:#136113;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>Email Verified Successfully</h2>
+
+<p><b>Name:</b> <span id="name"></span></p>
+
+<p><b>Email:</b> <span id="email"></span></p>
+
+<p><b>State:</b> <span id="state"></span></p>
+
+<p><b>District:</b> <span id="district"></span></p>
+
+<p><b>Taluk:</b> <span id="taluk"></span></p>
+
+<p><b>Complaint Type:</b> <span id="type"></span></p>
+
+<p><b>Complaint:</b> <span id="complaint"></span></p>
+
+<button onclick="saveComplaint()">Confirm Complaint</button>
+
+</div>
+
+<script>
+
+let x = new URLSearchParams(window.location.search);
+
+let name = x.get("name");
+let email = x.get("email");
+let state = x.get("state");
+let district = x.get("district");
+let taluk = x.get("taluk");
+let type = x.get("type");
+let complaint = x.get("complaint");
+
+document.getElementById("name").innerHTML = name || "";
+document.getElementById("email").innerHTML = email || "";
+document.getElementById("state").innerHTML = state || "";
+document.getElementById("district").innerHTML = district || "";
+document.getElementById("taluk").innerHTML = taluk || "";
+document.getElementById("type").innerHTML = type || "";
+document.getElementById("complaint").innerHTML = complaint || "";
+
+function saveComplaint(){
+
+let all = JSON.parse(localStorage.getItem("complaints")) || [];
+
+let obj = {
+
+name:name,
+email:email,
+state:state,
+district:district,
+taluk:taluk,
+type:type,
+complaint:complaint
+
+};
+
+all.push(obj);
+
+localStorage.setItem("complaints",JSON.stringify(all));
+
+let txt =
+
+"Name : " + name + "\n" +
+"Email : " + email + "\n" +
+"State : " + state + "\n" +
+"District : " + district + "\n" +
+"Taluk : " + taluk + "\n" +
+"Complaint Type : " + type + "\n" +
+"Complaint : " + complaint + "\n" +
+"-------------------------\n";
+
+let blob = new Blob([txt], {type:"text/plain"});
+
+let a = document.createElement("a");
+
+a.href = URL.createObjectURL(blob);
+
+a.download = "complaint.txt";
+
+a.click();
+
+alert("Complaint Registered Successfully");
+
+}
+
+</script>
+
+</body>
+</html>
